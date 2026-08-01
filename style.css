@@ -1,0 +1,724 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    background: linear-gradient(135deg, #0066cc 0%, #004c99 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    margin: 12px 0 0;
+    font-size: 1rem;
+    opacity: 0.95;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+main {
+    padding: 35px 30px;
+}
+
+.instructions {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.instructions h2 {
+    margin: 0 0 15px 0;
+    color: #0066cc;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.instructions ol {
+    margin: 0;
+    padding-left: 24px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+.upload-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.upload-label {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.upload-label:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.upload-label:active {
+    transform: translateY(0);
+}
+
+.image-preview {
+    width: 100%;
+    height: 350px;
+    border: 3px dashed #ccc;
+    border-radius: 16px;
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    transition: border-color 0.3s ease;
+}
+
+.image-preview:hover {
+    border-color: #667eea;
+}
+
+#image-preview {
+    max-width: 100%;
+    max-height: 100%;
+    display: none;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+#preview-placeholder {
+    color: #999;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+.result-section {
+    display: none;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #dee2e6;
+    margin-top: 30px;
+}
+
+.result-section h2 {
+    margin: 0 0 25px 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+#result-content {
+    display: block;
+}
+
+#result-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+/* Kelas untuk pewarnaan hasil */
+.result-melanoma {
+    color: #d90429; /* Merah */
+}
+
+.result-non-melanoma {
+    color: #2a9d8f; /* Hijau */
+}
+
+/* Loader/Spinner */
+.loader {
+    display: none; /* Sembunyi default */
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #007bff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.disclaimer {
+    font-size: 0.8rem;
+    color: #777;
+    background-color: #fffbe6;
+    border: 1px solid #ffe58f;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 24px;
+    line-height: 1.5;
+}
+
+/* Detection Result Styling */
+.detection-result {
+    margin-bottom: 35px;
+    padding: 28px;
+    border-radius: 16px;
+    background-color: #fff;
+    border: 3px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.detection-result:hover {
+    transform: translateY(-2px);
+}
+
+.detection-result h3 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.result-melanoma {
+    color: #dc3545;
+    border-color: #dc3545;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+}
+
+.result-non-melanoma {
+    color: #28a745;
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f0fff4 0%, #d4edda 100%);
+}
+
+/* Confidence Section */
+.confidence-section {
+    margin-bottom: 35px;
+    padding: 28px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.confidence-section h4 {
+    margin: 0 0 20px 0;
+    color: #0066cc;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.confidence-bar-container {
+    width: 100%;
+    height: 36px;
+    background-color: #e9ecef;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.confidence-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745 0%, #ffc107 50%, #dc3545 100%);
+    border-radius: 18px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.confidence-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 15px 0 8px 0;
+    color: #333;
+}
+
+.confidence-interpretation {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 8px 0 0 0;
+    font-style: normal;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Metrics Section */
+.metrics-section {
+    margin-bottom: 35px;
+    padding: 28px;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.metrics-section h4 {
+    margin: 0 0 20px 0;
+    color: #0066cc;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    background-color: white;
+    padding: 20px 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    border-color: #667eea;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.metric-value {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0066cc;
+}
+
+.metrics-note {
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.7;
+    margin: 15px 0 0 0;
+    text-align: left;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+}
+
+/* Insight Section */
+.insight-section {
+    margin-bottom: 25px;
+    padding: 28px;
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe9b3 100%);
+    border-radius: 16px;
+    border: 2px solid #ffca28;
+    box-shadow: 0 4px 12px rgba(255, 202, 40, 0.2);
+}
+
+.insight-section h4 {
+    margin: 0 0 15px 0;
+    color: #f57f17;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.insight-section p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+/* Error Message */
+.error-message {
+    padding: 20px;
+    background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 100%);
+    border: 2px solid #f44336;
+    border-radius: 12px;
+    color: #c62828;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    box-shadow: 0 4px 12px rgba(244, 67, 54, 0.2);
+    font-weight: 500;
+}
+
+.disclaimer {
+    font-size: 0.9rem;
+    color: #666;
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe9b3 100%);
+    border: 2px solid #ffc107;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 30px;
+    line-height: 1.7;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+    font-weight: 500;
+}
+
+.disclaimer strong {
+    color: #f57f17;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN - MOBILE FIRST APPROACH */
+/* ============================================ */
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 700px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+/* Mobile Landscape & Tablet Portrait (481px - 768px) */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .container {
+        border-radius: 16px;
+    }
+    
+    header {
+        padding: 30px 20px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    header p {
+        font-size: 0.9rem;
+    }
+    
+    main {
+        padding: 25px 20px;
+    }
+    
+    .instructions {
+        padding: 20px;
+    }
+    
+    .instructions h2 {
+        font-size: 1.2rem;
+    }
+    
+    .upload-label {
+        padding: 14px 28px;
+        font-size: 0.95rem;
+    }
+    
+    .image-preview {
+        height: 280px;
+    }
+    
+    .result-section {
+        padding: 25px 20px;
+    }
+    
+    .detection-result {
+        padding: 24px;
+    }
+    
+    .detection-result h3 {
+        font-size: 1.6rem;
+    }
+    
+    .confidence-section,
+    .metrics-section,
+    .insight-section {
+        padding: 24px;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .metric-card {
+        padding: 18px 12px;
+    }
+    
+    .metric-value {
+        font-size: 1.4rem;
+    }
+}
+
+/* Mobile Portrait (320px - 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+    }
+    
+    .container {
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+    
+    header {
+        padding: 25px 15px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+        letter-spacing: -0.3px;
+    }
+    
+    header p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+    
+    main {
+        padding: 20px 15px;
+    }
+    
+    .instructions {
+        padding: 16px;
+        margin-bottom: 20px;
+    }
+    
+    .instructions h2 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+    
+    .instructions ol {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        padding-left: 20px;
+    }
+    
+    .upload-section {
+        margin-bottom: 20px;
+    }
+    
+    .upload-label {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+        border-radius: 10px;
+    }
+    
+    .image-preview {
+        height: 220px;
+        border-width: 2px;
+        margin-top: 16px;
+    }
+    
+    #preview-placeholder {
+        font-size: 0.85rem;
+        padding: 0 15px;
+    }
+    
+    .result-section {
+        padding: 20px 15px;
+        margin-top: 20px;
+    }
+    
+    .result-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+    
+    .detection-result {
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+    
+    .detection-result h3 {
+        font-size: 1.4rem;
+    }
+    
+    .confidence-section {
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+    
+    .confidence-section h4 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+    
+    .confidence-bar-container {
+        height: 32px;
+        margin-bottom: 12px;
+    }
+    
+    .confidence-value {
+        font-size: 1.3rem;
+    }
+    
+    .confidence-interpretation {
+        font-size: 0.85rem;
+    }
+    
+    .metrics-section {
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+    
+    .metrics-section h4 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .metric-card {
+        padding: 16px;
+    }
+    
+    .metric-label {
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+    
+    .metric-value {
+        font-size: 1.4rem;
+    }
+    
+    .metrics-note {
+        font-size: 0.8rem;
+        padding: 12px;
+        line-height: 1.6;
+    }
+    
+    .insight-section {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .insight-section h4 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+    
+    .insight-section p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+    
+    .disclaimer {
+        padding: 16px;
+        margin-top: 20px;
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+    
+    .error-message {
+        padding: 16px;
+        font-size: 0.85rem;
+        margin-top: 15px;
+    }
+    
+    .loader {
+        width: 35px;
+        height: 35px;
+        border-width: 4px;
+    }
+}
+
+/* Extra Small Mobile (< 375px) */
+@media (max-width: 374px) {
+    header h1 {
+        font-size: 1.3rem;
+    }
+    
+    header p {
+        font-size: 0.8rem;
+    }
+    
+    .upload-label {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+    
+    .detection-result h3 {
+        font-size: 1.2rem;
+    }
+    
+    .confidence-value {
+        font-size: 1.2rem;
+    }
+    
+    .metric-value {
+        font-size: 1.3rem;
+    }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deteksi Melanoma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🔬 AI Deteksi Melanoma</h1>
+            <p>
+                Website ini menggunakan model AI (berdasarkan penelitian <strong><em>Fine-Tuned</em> CNN dengan <em>Color Constancy</em></strong>) 
+                untuk menganalisis gambar lesi kulit Anda.
+            </p>
+        </header>
+
+        <main>
+            <div class="instructions">
+                <h2>Cara Kerja</h2>
+                <ol>
+                    <li>Klik tombol "Unggah Gambar Lesi Kulit".</li>
+                    <li>Pilih foto lesi kulit yang jelas dan fokus.</li>
+                    <li>Tunggu AI menganalisis gambar Anda.</li>
+                    <li>Lihat hasil klasifikasi di bawah.</li>
+                </ol>
+            </div>
+
+            <div class="upload-section">
+                <input type="file" id="upload-input" accept="image/*" hidden>
+                
+                <label for="upload-input" class="upload-label">
+                    📤 Unggah Gambar Lesi Kulit
+                </label>
+                
+                <div class="image-preview" id="image-preview-container">
+                    <img src="" alt="Pratinjau Gambar" id="image-preview" />
+                    <span id="preview-placeholder">Pratinjau gambar akan muncul di sini</span>
+                </div>
+            </div>
+
+            <div class="result-section" id="result-section">
+                <h2>Hasil Analisis</h2>
+                <div class="loader" id="loader"></div>
+                
+                <div id="result-content">
+                    <!-- Detection Result -->
+                    <div class="detection-result">
+                        <h3 id="result-text"></h3>
+                    </div>
+
+                    <!-- Confidence Score Bar -->
+                    <div class="confidence-section">
+                        <h4>Tingkat Kepercayaan Model</h4>
+                        <div class="confidence-bar-container">
+                            <div class="confidence-bar" id="confidence-bar"></div>
+                        </div>
+                        <p class="confidence-value" id="confidence-value"></p>
+                        <p class="confidence-interpretation" id="confidence-interpretation"></p>
+                    </div>
+
+                    <!-- Model Performance Metrics -->
+                    <div class="metrics-section">
+                        <h4>Performa Model (Exp3C - Fine-Tuned InceptionV3)</h4>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">89.5%</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-label">Precision</span>
+                                <span class="metric-value">90.4%</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-label">Recall</span>
+                                <span class="metric-value">88.3%</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-label">F1-Score</span>
+                                <span class="metric-value">89.4%</span>
+                            </div>
+                        </div>
+                        <p class="metrics-note">
+                            <strong>Interpretasi Metrics:</strong><br>
+                            • <strong>Accuracy 89.5%:</strong> Model benar dalam 9 dari 10 kasus (532 benar dari 600 kasus uji)<br>
+                            • <strong>Precision 90.4%:</strong> Dari 100 prediksi "Melanoma", 90 benar dan 10 adalah false positive<br>
+                            • <strong>Recall 88.3%:</strong> Model mendeteksi 88.3% dari semua kasus melanoma yang sebenarnya<br>
+                            <br>
+                            <strong>⚠️ Catatan:</strong> Model memiliki tingkat kesalahan ~10-11%, sehingga hasil bisa saja 
+                            tidak akurat. Hasil ini adalah skrining awal, bukan diagnosis pasti.
+                        </p>
+                    </div>
+
+                    <!-- Moment of Insight -->
+                    <div class="insight-section">
+                        <h4>💡 Bagaimana AI Bekerja?</h4>
+                        <p>
+                            Model AI ini menganalisis gambar lesi kulit Anda dengan memproses <strong>224×224 pixel</strong> 
+                            melalui <strong>jutaan parameter</strong> yang telah dipelajari dari ribuan kasus melanoma dan 
+                            non-melanoma. AI mendeteksi pola visual kompleks seperti bentuk, tekstur, warna, dan batas lesi 
+                            yang tidak mudah dilihat mata manusia untuk memberikan prediksi.
+                        </p>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div class="error-message" id="error-message" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                <p>
+                    <strong>Penting:</strong> Hasil dari AI ini <strong>bukanlah diagnosis medis</strong>. 
+                    Ini adalah alat bantu skrining awal. Silakan berkonsultasi dengan dokter kulit 
+                    atau tenaga medis profesional untuk diagnosis yang akurat.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
